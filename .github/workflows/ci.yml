@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    name: Lint, formatting, Type checks and Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv and set the Python version
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: latest-known
+          python-version: 3.14
+          enable-cache: true
+          require-checksums: true
+
+      - name: Install dependencies
+        run: uv sync --locked --dev
+
+      - name: Run ruff linting
+        run: uv run ruff check .
+
+      - name: Run ruff formatting
+        run: uv run ruff format --check .
+
+      - name: Run pyright type checker
+        run: uv run pyright
+
+      - name: Run pytest
+        run: uv run pytest
