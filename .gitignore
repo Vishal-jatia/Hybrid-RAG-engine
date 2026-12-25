@@ -6,5 +6,20 @@ dist/
 wheels/
 *.egg-info
 
+.pytest_cache/
+.ruff_cache/
+.pyright/
+
+# Environment variables
+.env
+.env.*
+
+!.env.example
+
+.DS_Store
+
+.coverage
+htmlcov/
+
 # Virtual environments
-.venv
+.venv/

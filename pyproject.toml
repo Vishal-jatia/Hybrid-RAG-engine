@@ -11,12 +11,23 @@ dev = [
     "ruff>=0.17.7",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "knowledge_brain"
+
+[tool.uv]
+package = true
+
 # -------------------------
 # Ruff: Linting & Formatting
 # -------------------------
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = [
